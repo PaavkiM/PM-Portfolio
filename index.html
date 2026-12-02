@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal portfolio of [YOUR NAME]" />
+  <title>[YOUR NAME] — Portfolio</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Skip link for keyboard / screen-reader users -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary">
+      <a class="nav__brand" href="#top" id="top">
+        <span id="nav-name">[YOUR NAME]</span>
+      </a>
+
+      <button
+        class="nav__toggle"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+        aria-label="Open navigation menu"
+      >
+        <span class="nav__toggle-bar"></span>
+        <span class="nav__toggle-bar"></span>
+        <span class="nav__toggle-bar"></span>
+      </button>
+
+      <ul class="nav__menu" id="nav-menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#activities">Activities</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li>
+          <button
+            class="theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="Switch color theme"
+          >
+            <span class="theme-toggle__icon" aria-hidden="true">🌙</span>
+            <span class="theme-toggle__label">Theme</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HERO / INTRO -->
+    <section class="hero" id="hero" aria-labelledby="hero-heading">
+      <div class="hero__inner">
+        <p class="hero__eyebrow" id="hero-eyebrow">[YOUR TAGLINE]</p>
+        <h1 class="hero__title" id="hero-heading">Hi, I'm <span id="hero-name">[YOUR NAME]</span></h1>
+        <p class="hero__summary" id="hero-summary">[A SHORT SUMMARY ABOUT YOU — 1 TO 3 SENTENCES]</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#projects">View my work</a>
+          <a class="btn btn--ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="section__inner">
+        <h2 class="section__title" id="about-heading">About</h2>
+        <p class="about__text" id="about-text">[WRITE A FEW SENTENCES ABOUT YOURSELF HERE]</p>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section section--alt" id="projects" aria-labelledby="projects-heading">
+      <div class="section__inner">
+        <h2 class="section__title" id="projects-heading">Projects</h2>
+        <ul class="project-grid" id="project-grid">
+          <!-- Project cards are generated from the data in js/main.js -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section" id="skills" aria-labelledby="skills-heading">
+      <div class="section__inner">
+        <h2 class="section__title" id="skills-heading">Skills</h2>
+        <div class="skills" id="skills-list">
+          <!-- Skill groups are generated from the data in js/main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section section--alt" id="education" aria-labelledby="education-heading">
+      <div class="section__inner">
+        <h2 class="section__title" id="education-heading">Education</h2>
+        <ul class="timeline" id="education-list">
+          <!-- Education entries are generated from the data in js/main.js -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- ACTIVITIES / CLUBS / EXTRACURRICULARS -->
+    <section class="section" id="activities" aria-labelledby="activities-heading">
+      <div class="section__inner">
+        <h2 class="section__title" id="activities-heading">Clubs &amp; Activities</h2>
+        <ul class="timeline" id="activities-list">
+          <!-- Activity entries are generated from the data in js/main.js -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section section--alt" id="contact" aria-labelledby="contact-heading">
+      <div class="section__inner">
+        <h2 class="section__title" id="contact-heading">Contact</h2>
+        <p class="contact__text">Feel free to reach out — I'm happy to connect.</p>
+        <ul class="contact__links" id="contact-links">
+          <!-- Contact links are generated from the data in js/main.js -->
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="section__inner">
+      <p>&copy; <span id="footer-year">2026</span> <span id="footer-name">[YOUR NAME]</span>. Built with plain HTML, CSS &amp; JavaScript.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
