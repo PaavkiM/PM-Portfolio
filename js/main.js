@@ -3,7 +3,7 @@
    
 const portfolioData = {
   /* ---- BASIC INFO ------------------------------------------------------ */
-  name: "Paavki Mahajan",
+  name: "Paavki M",
   tagline: "Statistics and Computer Science Major",
   // Short summary shown in the big hero area at the top of the page.
   heroSummary: "I am a student at the University of Toronto pursuing a bachelors in statistics. I am looking for Summer 2027 internships in AI and Data Analytics.",
