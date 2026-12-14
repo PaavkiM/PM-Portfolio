@@ -1,50 +1,34 @@
-
-   main.js
-   
 const portfolioData = {
-  /* ---- BASIC INFO ------------------------------------------------------ */
   name: "Paavki M",
   tagline: "Statistics and Computer Science Major",
-  // Short summary shown in the big hero area at the top of the page.
-  heroSummary: "I am a student at the University of Toronto pursuing a bachelors in statistics. I am looking for Summer 2027 internships in AI and Data Analytics.",
-  // Longer "About" paragraph.
-  about: "[WRITE A FEW SENTENCES ABOUT YOURSELF HERE — your interests, what you're looking for, what you enjoy building.]",
+  heroSummary: "I am a student at the University of Toronto pursuing a bachelors in statistics.",
+  about: "I am looking for Summer 2027 internships in AI and Data Analytics.",
 
-  /* ---- CONTACT / SOCIAL LINKS -----------------------------------------
-  ---------------------------------------------------------------------- */
   contact: {
     email: "paavkim07@gmail.com",
     linkedin: "https://www.linkedin.com/in/paavki-m-a7334732",
     github: "https://github.com/PaavkiM",      
   },
 
-  /* ---- PROJECTS --------------------------------------------------------
-  ---------------------------------------------------------------------- */
   projects: [
     {
       title: "Family Spending Tracker",
       description: "I built a website that tracks spending for my family members across many different categories which they can add to when needed.",
       tags: ["SQL", "Github", "JavaScript", "HTML/CSS", "Node.js"],
-      image: "",            // e.g. "images/project1.png" — leave "" for a placeholder
     },
     {
       title: "Math Tutoring Dashboard",
       description: "I built a dashboard to keep track of the progress of the math tutoring I did for my sister over the summer which displayed homework completion, attendance and quiz grades.",
       tags: ["HTML"],
-      image: "",
     },
   ],
 
-  /* ---- SKILLS ----------------------------------------------------------
-  ---------------------------------------------------------------------- */
   skills: [
     { category: "Coding Languages", items: ["Python", "JavaScript", "HTML", "SQL", "R"] },
     { category: "Tools", items: ["Github", "R Studio", "Visual Studio Code"] },
     { category: "Skills", items: ["Leadership", "Teamwork", "Communication", "Organization", "Event Planning", "Customer Service", "Problem Solving", "Time Management"] },
   ],
 
-  /* ---- EDUCATION -------------------------------------------------------
-  ---------------------------------------------------------------------- */
   education: [
     {
       school: "University Of Toronto",
@@ -59,8 +43,6 @@ const portfolioData = {
     },
   ],
 
-  /* ---- CLUBS / ACTIVITIES / EXTRACURRICULARS ---------------------------
-  ---------------------------------------------------------------------- */
   activities: [
     {
       name: "UofT AI Club",
@@ -95,8 +77,6 @@ const portfolioData = {
   ],
 };
 
-
-// Small helper: create an element with optional text and attributes.
 function el(tag, { text, html, attrs, classes } = {}) {
   const node = document.createElement(tag);
   if (text !== undefined) node.textContent = text;
@@ -112,13 +92,11 @@ function el(tag, { text, html, attrs, classes } = {}) {
   return node;
 }
 
-// Set the text of an element by id, only if the element exists.
 function setText(id, value) {
   const node = document.getElementById(id);
   if (node && value) node.textContent = value;
 }
 
-/* ---- Basic info ------------------------------------------------------- */
 function renderBasics(data) {
   document.title = `${data.name} — Portfolio`;
   setText("nav-name", data.name);
@@ -130,7 +108,6 @@ function renderBasics(data) {
   setText("footer-year", String(new Date().getFullYear()));
 }
 
-/* ---- Projects --------------------------------------------------------- */
 function renderProjects(projects) {
   const grid = document.getElementById("project-grid");
   if (!grid) return;
@@ -139,7 +116,6 @@ function renderProjects(projects) {
   projects.forEach((p) => {
     const card = el("li", { classes: "project-card" });
 
-    // Image (or a neutral placeholder if none provided).
     const img = el("img", {
       classes: "project-card__img",
       attrs: {
@@ -154,14 +130,12 @@ function renderProjects(projects) {
     body.appendChild(el("h3", { classes: "project-card__title", text: p.title }));
     body.appendChild(el("p", { classes: "project-card__desc", text: p.description }));
 
-    // Tags
     if (Array.isArray(p.tags) && p.tags.length) {
       const tags = el("ul", { classes: "project-card__tags" });
       p.tags.forEach((t) => tags.appendChild(el("li", { text: t })));
       body.appendChild(tags);
     }
 
-    // Links (live demo + source code)
     const links = el("div", { classes: "project-card__links" });
     if (p.liveUrl) {
       links.appendChild(
@@ -186,7 +160,6 @@ function renderProjects(projects) {
   });
 }
 
-// Builds a tiny inline SVG placeholder so a missing image never looks broken.
 function placeholderImage(title) {
   const label = encodeURIComponent((title || "Project").slice(0, 24));
   const svg =
@@ -197,7 +170,6 @@ function placeholderImage(title) {
   return `data:image/svg+xml;charset=utf-8,${svg}`;
 }
 
-/* ---- Skills ----------------------------------------------------------- */
 function renderSkills(skills) {
   const wrap = document.getElementById("skills-list");
   if (!wrap) return;
@@ -213,7 +185,6 @@ function renderSkills(skills) {
   });
 }
 
-/* ---- Education & Activities (both use the timeline layout) ------------ */
 function renderTimeline(targetId, entries, map) {
   const list = document.getElementById(targetId);
   if (!list) return;
@@ -251,7 +222,6 @@ function renderActivities(activities) {
   });
 }
 
-/* ---- Contact links ---------------------------------------------------- */
 function renderContact(contact) {
   const list = document.getElementById("contact-links");
   if (!list) return;
@@ -278,10 +248,6 @@ function renderContact(contact) {
   }
 }
 
-/* ---- Theme (light / dark) toggle -------------------------------------
-   Priority: a saved choice in localStorage > the user's system setting.
-   The button flips and remembers the choice.
----------------------------------------------------------------------- */
 function initTheme() {
   const root = document.documentElement;
   const toggle = document.getElementById("theme-toggle");
@@ -313,7 +279,6 @@ function initTheme() {
   }
 }
 
-/* ---- Mobile navigation toggle ----------------------------------------- */
 function initNav() {
   const toggle = document.getElementById("nav-toggle");
   const menu = document.getElementById("nav-menu");
@@ -325,7 +290,6 @@ function initNav() {
     toggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
   });
 
-  // Close the menu after clicking a link (nicer on phones).
   menu.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => {
       menu.classList.remove("is-open");
@@ -334,7 +298,6 @@ function initNav() {
   });
 }
 
-/* ---- Start everything once the page is ready -------------------------- */
 function init() {
   renderBasics(portfolioData);
   renderProjects(portfolioData.projects || []);
